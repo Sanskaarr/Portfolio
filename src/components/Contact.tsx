@@ -1,76 +1,55 @@
-import Reveal from "./Reveal";
+"use client";
+
+import { useState } from "react";
+
+const EMAIL = "sanskarjain2001@outlook.com";
+const LINK =
+  "-my-2 inline-block py-2 text-sm font-semibold underline decoration-[var(--color-ink)]/25 decoration-2 underline-offset-[6px] hover:decoration-[var(--color-ink)]";
+const IDEAS = ["We need an internal tool", "We need a website or store", "We want to add AI"];
 
 export default function Contact() {
+  const [problem, setProblem] = useState("");
+  // Opens the visitor's own mail app with the message filled in; nothing is stored or sent by the site.
+  const href = `mailto:${EMAIL}?subject=${encodeURIComponent("A problem for you to solve")}&body=${encodeURIComponent(problem)}`;
+
   return (
-    <section id="contact" className="relative overflow-hidden">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -bottom-20 left-1/2 hidden -translate-x-1/2 select-none font-display text-[22vw] font-[800] leading-none text-transparent md:block"
-        style={{ WebkitTextStroke: "1px var(--color-line)" }}
-      >
-        TALK
-      </span>
+    <section id="contact" className="bg-[var(--color-accent)] text-[var(--color-ink)]">
+      <div className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-36">
+        <h2 className="font-display text-3xl leading-[1.15] md:text-7xl">
+          Your turn. <em>What&apos;s broken?</em>
+        </h2>
+        <p className="mt-6 max-w-md leading-relaxed">
+          I&apos;m looking for AI Product Engineer roles and I take on project
+          work. Tell me the problem in a sentence.
+        </p>
 
-      <div className="relative mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
-        <Reveal>
-          <div className="mb-6 flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-accent)]">
-            <span className="h-px w-10 bg-[var(--color-accent)]" />
-            Contact
-          </div>
-          <h2 className="max-w-2xl text-balance font-display text-5xl font-semibold leading-tight text-[var(--color-ink)] md:text-6xl">
-            Let&apos;s build something
-            <span className="text-[var(--color-accent)]"> worth talking about.</span>
-          </h2>
-          <p className="mt-6 max-w-md text-balance leading-relaxed text-[var(--color-ink-soft)]">
-            Open to full-time roles and interesting projects. If you&apos;re
-            building something worth caring about, I&apos;d love to hear
-            from you.
-          </p>
+        <label htmlFor="problem" className="sr-only">Describe your problem</label>
+        <textarea
+          id="problem"
+          value={problem}
+          onChange={(e) => setProblem(e.target.value)}
+          rows={2}
+          placeholder="We keep losing track of…"
+          className="mt-10 w-full resize-none border-b-2 border-[var(--color-ink)]! bg-transparent py-3 font-display text-lg placeholder:text-[var(--color-ink)]/55 md:text-3xl"
+        />
+        <div className="mt-5 flex flex-wrap gap-2">
+          {IDEAS.map((idea) => (
+            <button key={idea} onClick={() => setProblem(idea + " because ")} className="press cursor-pointer rounded-full border border-[var(--color-ink)]/40! px-4 py-2 text-sm hover:bg-[var(--color-paper-dim)]">
+              {idea}
+            </button>
+          ))}
+        </div>
+        <a href={href} className="press mt-8 inline-block rounded-full bg-[var(--color-paper-dim)] px-8 py-4 font-semibold hover:bg-white">
+          Email it to me
+        </a>
 
-          <a
-            href="mailto:sanskarjain2001@outlook.com"
-            className="group mt-10 inline-flex items-center gap-3 border border-[var(--color-ink)] bg-[var(--color-ink)] px-7 py-4 font-mono text-sm text-[var(--color-paper)] transition-transform duration-300 hover:-translate-y-0.5"
-          >
-            sanskarjain2001@outlook.com
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
-          </a>
-
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a
-              href="/sanskar-jain-resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="-my-3 inline-block py-3 font-mono text-xs uppercase tracking-widest text-[var(--color-ink-soft)] underline decoration-[var(--color-line)] underline-offset-4 transition-colors hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
-            >
-              Résumé
-            </a>
-            <a
-              href="https://github.com/Sanskaarr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="-my-3 inline-block py-3 font-mono text-xs uppercase tracking-widest text-[var(--color-ink-soft)] underline decoration-[var(--color-line)] underline-offset-4 transition-colors hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/jainsanskar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="-my-3 inline-block py-3 font-mono text-xs uppercase tracking-widest text-[var(--color-ink-soft)] underline decoration-[var(--color-line)] underline-offset-4 transition-colors hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="tel:+917231878863"
-              className="-my-3 inline-block py-3 font-mono text-xs uppercase tracking-widest text-[var(--color-ink-soft)] underline decoration-[var(--color-line)] underline-offset-4 transition-colors hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
-            >
-              +91 72318 78863
-            </a>
-          </div>
-
-        </Reveal>
+        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={`mailto:${EMAIL}`} className={`${LINK} break-all`}>{EMAIL}</a>
+          <a href="/sanskar-jain-resume.pdf" target="_blank" rel="noopener noreferrer" className={LINK}>Résumé</a>
+          <a href="https://github.com/Sanskaarr" target="_blank" rel="noopener noreferrer" className={LINK}>GitHub</a>
+          <a href="https://www.linkedin.com/in/jainsanskar" target="_blank" rel="noopener noreferrer" className={LINK}>LinkedIn</a>
+          <a href="tel:+917231878863" className={LINK}>+91 72318 78863</a>
+        </div>
       </div>
     </section>
   );

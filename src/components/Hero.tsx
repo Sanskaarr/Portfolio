@@ -1,111 +1,74 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Terminal from "./Terminal";
+import Image from "next/image";
 
-const container = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-  },
-};
+const SHOTS = [
+  ["/projects/prekies-wms.png", "Warehouse system"],
+  ["/projects/littlefeetngo.jpg", "Little Feet NGO website"],
+  ["/projects/tripwise.jpg", "Tripwise travel assistant"],
+  ["/projects/prekies.jpg", "Prekies online store"],
+  ["/projects/karwaan.jpg", "Karwaan Films website"],
+];
 
-const item = {
-  hidden: { opacity: 0, y: 28 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
+function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
+  return (
+    <span className="block overflow-hidden pb-[0.08em]">
+      <motion.span
+        className="block"
+        initial={{ y: "105%" }}
+        animate={{ y: 0 }}
+        transition={{ type: "spring", bounce: 0, duration: 1.1, delay }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
 
 export default function Hero() {
   return (
-    <section
-      id="top"
-      className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden pt-24"
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -bottom-16 left-1/2 hidden -translate-x-1/2 select-none font-display text-[26vw] font-[800] leading-none text-transparent md:block"
-        style={{ WebkitTextStroke: "1px var(--color-line)" }}
-      >
-        BUILD
-      </span>
+    <section id="top" className="relative flex min-h-svh flex-col justify-between overflow-hidden pt-24">
+      <div aria-hidden className="hero-glow pointer-events-none absolute inset-0" />
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-6 md:px-10 lg:grid-cols-[1.1fr_auto] lg:gap-20"
-      >
-        <div>
-          <motion.div
-            variants={item}
-            className="mb-8 flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-ink-faint)]"
-          >
-            <span className="h-px w-10 bg-[var(--color-ink-faint)]" />
-            Introduction
-          </motion.div>
-
-          <motion.h1
-            variants={item}
-            className="text-balance font-display text-5xl font-bold leading-[0.92] tracking-tight text-[var(--color-ink)] sm:text-6xl lg:text-7xl xl:text-8xl"
-          >
-            Software
-            <br />
-            built like it
-            <br />
-            <span className="text-[var(--color-accent)]">matters.</span>
-          </motion.h1>
-
-          <motion.p
-            variants={item}
-            className="mt-8 max-w-md text-balance text-lg leading-relaxed text-[var(--color-ink-soft)]"
-          >
-            I&apos;m Sanskar Jain — an AI-powered full-stack developer who
-            ships production systems fast, from Spring Boot &amp; Node backend
-            services to Next.js frontends and IoT pipelines.
-          </motion.p>
-
-          <motion.div
-            variants={item}
-            className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3"
-          >
-            <a
-              href="#work"
-              className="inline-flex items-center border border-[var(--color-ink)] bg-[var(--color-ink)] px-6 py-3 font-mono text-xs uppercase tracking-widest text-[var(--color-paper)] transition-transform duration-300 hover:-translate-y-0.5"
-            >
-              See the work
+      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-10 md:px-10">
+        <p className="flex items-center gap-2.5 text-sm text-[var(--color-ink-soft)]">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-accent)] ring-2 ring-[var(--color-ink)]" />
+          Sanskar Jain, AI Product Engineer. Open to work.
+        </p>
+        <h1 className="mt-6 font-display text-[clamp(1.9rem,8.2vw,6.5rem)] leading-[1.08]">
+          <Line delay={0.05}>You bring</Line>
+          <Line delay={0.15}>the problem.</Line>
+          <Line delay={0.3}>
+            <em className="hl">I ship it.</em>
+          </Line>
+        </h1>
+        <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-md text-lg leading-relaxed text-[var(--color-ink-soft)]">
+            I plan the product, direct AI to build it, connect the APIs, test
+            it and put it live.
+          </p>
+          <div className="flex gap-3">
+            <a href="#story" className="press rounded-full bg-[var(--color-paper-dim)] px-6 py-3.5 text-sm font-semibold hover:bg-[var(--color-accent)]">
+              Watch one get built
             </a>
-            <a
-              href="#contact"
-              className="-my-3 inline-block py-3 font-mono text-xs uppercase tracking-widest text-[var(--color-ink-soft)] underline decoration-[var(--color-line)] underline-offset-4 transition-colors hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
-            >
-              Or send an email
+            <a href="#contact" className="press rounded-full border border-[var(--color-ink)]/30! px-6 py-3.5 text-sm font-semibold hover:bg-[var(--color-ink)]/10">
+              Hire me
             </a>
-          </motion.div>
+          </div>
         </div>
+      </div>
 
-        <motion.div
-          variants={item}
-          className="w-full max-w-sm lg:w-80 lg:justify-self-end xl:w-96"
-        >
-          <Terminal />
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        variants={item}
-        initial="hidden"
-        animate="show"
-        className="absolute bottom-10 left-6 hidden items-center gap-3 md:left-10 md:flex"
-      >
-        <div className="h-14 w-px bg-[var(--color-line)]" />
-        <span className="vertical-rl font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--color-ink-faint)]">
-          Scroll
-        </span>
-      </motion.div>
+      {/* The list is doubled so the loop has no seam. */}
+      <div className="relative pb-6">
+        <div className="marquee flex w-max">
+          {[...SHOTS, ...SHOTS].map(([src, alt], i) => (
+            <div key={i} aria-hidden={i >= SHOTS.length} className="relative mr-4 h-28 w-44 overflow-hidden rounded-lg border border-[var(--color-line)] md:h-40 md:w-64">
+              <Image src={src} alt={alt} fill sizes="256px" loading="eager" className="object-cover object-top" />
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

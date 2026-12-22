@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Sanskar Jain — AI-Powered Full-Stack Developer";
+export const alt = "Sanskar Jain — AI Product Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,17 +16,17 @@ async function loadGoogleFont(family: string, weight: number, text: string) {
 }
 
 export default async function Image() {
-  const paper = "#f6f2e8";
-  const ink = "#17140f";
-  const inkFaint = "#6f664f";
-  const accent = "#b53a1f";
-  const line = "#ddd2b8";
+  const paper = "#8db9f0";
+  const ink = "#141a3c";
+  const inkFaint = "#2c3763";
+  const accent = "#e9e8f8";
+  const line = "#141a3c";
 
   const headline = "Sanskar Jain";
-  const tagline = "Builds software.";
-  const label = "AI-POWERED FULL-STACK DEVELOPER";
-  const footerLeft = "Next.js / Java / Supabase / IoT";
-  const footerRight = "sanskar-jain.vercel.app";
+  const tagline = "Ships working products.";
+  const label = "AI PRODUCT ENGINEER";
+  const footerLeft = "Idea / Build / Test / Deploy";
+  const footerRight = "sanskaarrr.vercel.app";
 
   const [display, mono] = await Promise.all([
     loadGoogleFont("Bricolage+Grotesque", 800, headline + tagline),

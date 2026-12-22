@@ -7,12 +7,9 @@ export type Project = {
   tone: string;
   highlights: string[];
   /** Screenshot shown on the card and in the case study. Drop the file in
-      `public/projects/` and reference it as "/projects/<file>". Until set,
-      the card falls back to the `tone` color field. */
-  image?: string;
-  /** Intrinsic pixel size of `image`, required by next/image for aspect-ratio math. */
-  imageWidth?: number;
-  imageHeight?: number;
+      `public/projects/` and reference it as "/projects/<file>". `tone` is
+      the color behind it while it loads. */
+  image: string;
   /** Deployed product — renders the "Live project →" button in the case study. */
   liveUrl?: string;
   /** Demo video or walkthrough — renders the "Watch demo" button in the case study. */
@@ -27,18 +24,17 @@ export const PROJECTS: Project[] = [
     year: "2026",
     number: "01",
     description:
-      "Custom warehouse management system (WMS) and procurement engine on Next.js and Supabase. Handles sellable vs. quarantine stock, PO reservations, scan-based dispatch, B2C returns, multi-invoice B2B GRN reconciliation, and Shipmozo CSV logistics mapping.",
-    tags: ["Next.js", "Supabase", "PostgreSQL", "WMS & Logistics"],
+      "Custom warehouse management system (WMS) and procurement engine built with FastAPI, React, Supabase and Odoo, used by warehouse staff. Handles sellable vs. quarantine stock, PO reservations, scan-based dispatch, B2B and B2C returns, multi-invoice B2B GRN reconciliation, and Shipmozo CSV logistics mapping.",
+    tags: ["FastAPI", "React", "Supabase", "Odoo", "WMS & Logistics"],
     tone: "#b9c7d4",
     liveUrl: "https://prekies.vercel.app",
     codeUrl: "https://github.com/Sanskaarr/Prekies-PO-Staging",
-    image: "/projects/prekies-pos.png",
-    imageWidth: 2940,
-    imageHeight: 1912,
+    image: "/projects/prekies-wms.png",
     highlights: [
-      "In-house inventory engine: sellable vs. quarantine segregation, atomic PO reservations, scan-based dispatch, and B2C return flows",
+      "In-house inventory engine: sellable vs. quarantine segregation, atomic PO reservations, scan-based dispatch, and B2B and B2C return flows",
       "Manual internal PO raising with multi-invoice Goods Received Note (GRN) reconciliation against B2B invoices",
       "3-database architecture (WMS, Expense Tracker, Todo/EOD) sharing a central auth service, with Shipmozo CSV reference mapping",
+      "Atomic stock deduction, full audit logs and offline-first IndexedDB sync",
     ],
   },
   {
@@ -52,8 +48,6 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://littlefeetngo.com",
     codeUrl: "https://github.com/Sanskaarr/Little-Feets",
     image: "/projects/littlefeetngo.jpg",
-    imageWidth: 1600,
-    imageHeight: 1050,
     highlights: [
       "Designed and built littlefeetngo.com end-to-end, from planning to deployment",
       "Interactive program showcases and curriculum structures for children ages 3–10",
@@ -65,17 +59,15 @@ export const PROJECTS: Project[] = [
     year: "2026",
     number: "03",
     description:
-      "Company website designed and built from scratch as Website Lead & Software Developer — planning, UI/UX structure and deployment, with product showcasing and performance tuned throughout.",
-    tags: ["Web Design", "UI/UX", "Shopify", "Performance"],
+      "Shopify storefront rebuilt from scratch with custom Liquid sections, full theme-editor controls, UTM attribution tracking and a GST-compliant invoice template.",
+    tags: ["Shopify", "Liquid", "UI/UX", "Analytics"],
     tone: "#c7cdb8",
     liveUrl: "https://prekies.com",
     image: "/projects/prekies.jpg",
-    imageWidth: 1600,
-    imageHeight: 911,
     highlights: [
-      "Designed and developed end-to-end, from planning to deployment",
-      "Product showcasing with streamlined, optimized navigation",
-      "Responsive, user-friendly interface with performance improvements",
+      "Rebuilt the storefront from scratch with custom Liquid sections and full theme-editor controls",
+      "UTM attribution tracking to see where orders come from",
+      "GST-compliant invoice template",
     ],
   },
   {
@@ -84,12 +76,10 @@ export const PROJECTS: Project[] = [
     number: "04",
     description:
       "AI travel assistant that generates curated, personalized itineraries by integrating LLM APIs for destination and activity recommendations, with end-to-end recommendation and routing logic.",
-    tags: ["AI / LLMs", "Next.js", "Prompt Engineering", "Travel Tech"],
+    tags: ["AI / LLMs", "Next.js", "Java", "Spring Boot", "Prompt Engineering"],
     tone: "#d9b8a4",
     liveUrl: "https://tripwise-prototype.vercel.app/",
     image: "/projects/tripwise.jpg",
-    imageWidth: 1600,
-    imageHeight: 1040,
     highlights: [
       "Designed and launched an AI travel assistant integrating LLM APIs",
       "Built recommendation and routing logic end-to-end from free-form trip goals",
@@ -107,8 +97,6 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://karwaanfilms.com",
     codeUrl: "https://github.com/Sanskaarr/karwaan-frontend",
     image: "/projects/karwaan.jpg",
-    imageWidth: 2940,
-    imageHeight: 1912,
     highlights: [
       "Led a talented team through development, testing and validation to launch",
       "Next.js frontend backed by a high-throughput MongoDB data layer",
@@ -123,9 +111,7 @@ export const PROJECTS: Project[] = [
       "Wearable prototype built for under ₹3,000 that monitors heart rate, temperature and motion — making basic health tracking affordable for users of all ages in India.",
     tags: ["IoT Sensors", "Python", "SQL", "Hardware"],
     tone: "#c9b8c9",
-    image: "/projects/peak.jpg",
-    imageWidth: 2940,
-    imageHeight: 1912,
+    image: "/projects/health-band.jpg",
     highlights: [
       "Complete working prototype built for under ₹3,000",
       "Monitors heart rate, temperature and motion via IoT sensors",
