@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 const SHOTS = [
-  ["/projects/prekies-wms.png", "Warehouse system"],
+  ["/projects/prekies-pos.png", "Warehouse system"],
   ["/projects/littlefeetngo.jpg", "Little Feet NGO website"],
   ["/projects/tripwise.jpg", "Tripwise travel assistant"],
   ["/projects/prekies.jpg", "Prekies online store"],

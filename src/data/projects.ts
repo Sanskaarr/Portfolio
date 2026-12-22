@@ -29,7 +29,7 @@ export const PROJECTS: Project[] = [
     tone: "#b9c7d4",
     liveUrl: "https://prekies.vercel.app",
     codeUrl: "https://github.com/Sanskaarr/Prekies-PO-Staging",
-    image: "/projects/prekies-wms.png",
+    image: "/projects/prekies-pos.png",
     highlights: [
       "In-house inventory engine: sellable vs. quarantine segregation, atomic PO reservations, scan-based dispatch, and B2B and B2C return flows",
       "Manual internal PO raising with multi-invoice Goods Received Note (GRN) reconciliation against B2B invoices",

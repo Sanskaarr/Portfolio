@@ -163,7 +163,7 @@ function Ship({ on }: { on: boolean }) {
         transition={{ type: "spring", bounce: 0.15, duration: 0.9 }}
         className="relative aspect-[2940/1846] max-h-full w-full max-w-3xl overflow-hidden rounded-xl shadow-[0_30px_80px_-20px_rgba(20,26,60,0.45)]"
       >
-        <Image src="/projects/prekies-wms.png" alt="The finished warehouse stock screen" fill sizes="(min-width: 768px) 768px, 100vw" loading="eager" className="object-cover object-top" />
+        <Image src="/projects/prekies-pos.png" alt="The finished warehouse customer returns screen" fill sizes="(min-width: 768px) 768px, 100vw" loading="eager" className="object-cover object-top" />
       </motion.div>
     </div>
   );
