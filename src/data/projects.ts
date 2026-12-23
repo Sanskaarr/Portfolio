@@ -20,11 +20,11 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    name: "Prekies WMS & PO System",
+    name: "Prekies Warehouse Management Platform",
     year: "2026",
     number: "01",
     description:
-      "Custom warehouse management system (WMS) and procurement engine built with FastAPI, React, Supabase and Odoo, used by warehouse staff. Handles sellable vs. quarantine stock, PO reservations, scan-based dispatch, B2B and B2C returns, multi-invoice B2B GRN reconciliation, and Shipmozo CSV logistics mapping.",
+      "Custom warehouse management system (WMS) and procurement engine built with FastAPI, React, Supabase, used by warehouse staff. Handles sellable vs. quarantine stock, PO reservations, scan-based dispatch, B2B and B2C returns, multi-invoice B2B GRN reconciliation, and Shipmozo CSV logistics mapping.",
     tags: ["FastAPI", "React", "Supabase", "Odoo", "WMS & Logistics"],
     tone: "#b9c7d4",
     liveUrl: "https://prekies.vercel.app",

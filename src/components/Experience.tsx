@@ -7,7 +7,7 @@ const ROLES = [
     role: "Software Developer",
     period: "Feb 2026 – Present",
     description:
-      "Built the in-house PO and warehouse platform (FastAPI, React, Supabase, Odoo) used by warehouse staff, with GRN-vs-invoice reconciliation, barcode scanning, B2B and B2C returns, stock tracking with audit logs and Shipmozo shipping integration. Rebuilt the Shopify storefront from scratch with custom Liquid sections, UTM attribution tracking and a GST-compliant invoice template.",
+      "Built the in-house PO and warehouse platform (FastAPI, React, Supabase) used by warehouse staff, with GRN-vs-invoice reconciliation, barcode scanning, B2B and B2C returns, stock tracking with audit logs and Shipmozo shipping integration. Rebuilt the Shopify storefront from scratch with custom Liquid sections, UTM attribution tracking and a GST-compliant invoice template.",
   },
   {
     company: "Littlefeetngo.com",

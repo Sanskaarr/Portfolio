@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const EMAIL = "sanskarjain2001@outlook.com";
+const EMAIL = "sanskar0808jain@gmail.com";
 const LINK =
   "-my-2 inline-block py-2 text-sm font-semibold underline decoration-[var(--color-ink)]/25 decoration-2 underline-offset-[6px] hover:decoration-[var(--color-ink)]";
 const IDEAS = ["We need an internal tool", "We need a website or store", "We want to add AI"];
